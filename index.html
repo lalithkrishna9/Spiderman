@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Spider-Man: Across the Spider-Verse | Screening at Purna Hall</title>
 <meta name="claude:search" content="Event page for a free student movie screening of Spider-Man: Across the Spider-Verse at Purna Hall, GITAM Hyderabad, hosted by COGAAN with The Filmmakers Club. Glitchy neon comic-book look with spider webs, a countdown and a 100-seat grid. Similar to a campus event poster or landing page.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bungee&family=Orbitron:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -137,7 +137,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:6px}
 #intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;cursor:pointer;animation:gone .1s 2s forwards}
 #intro::before,#intro::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:#000;animation:open .5s 1.5s cubic-bezier(.7,0,.2,1) forwards}
 #intro::before{top:0;--to:-101%}#intro::after{bottom:0;--to:101%}
-#intro i{position:relative;z-index:1;width:min(340px,70vw);aspect-ratio:1;background:var(--sp) center/contain no-repeat;mix-blend-mode:screen;animation:slam 1.8s forwards}
+#intro>i{position:relative;z-index:1;width:min(340px,70vw);aspect-ratio:1;background:var(--sp) center/contain no-repeat;mix-blend-mode:screen;animation:slam 1.8s forwards}
 @keyframes open{to{transform:translateY(var(--to))}}
 @keyframes slam{0%{transform:scale(5) rotate(40deg);opacity:0}30%{transform:scale(.9);opacity:1}75%{transform:scale(1.05);opacity:1}100%{transform:scale(7);opacity:0}}
 @keyframes gone{to{visibility:hidden}}
@@ -150,10 +150,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:6px}
 #grain{position:fixed;inset:-10%;z-index:4;pointer-events:none;opacity:.11;mix-blend-mode:overlay;animation:grain .9s steps(1) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-30px,20px)}40%{transform:translate(25px,-35px)}60%{transform:translate(-20px,-15px)}80%{transform:translate(35px,25px)}}
 </style>
+<style>
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+main{overflow-x:clip}
+button{touch-action:manipulation}
+#intro{overflow:hidden;align-content:center;justify-items:center;gap:18px;animation-delay:2.7s}
+#intro::before,#intro::after{animation-delay:2.2s}
+#intro>i{animation-duration:2.5s}
+#intro .collab{position:relative;z-index:2;animation:duo 2.5s both}
+@keyframes duo{0%,18%{opacity:0;transform:scale(2)}32%,84%{opacity:1;transform:none}100%{opacity:0;transform:scale(.8)}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></svg>
-<div id="intro" aria-hidden="true"><i></i></div><canvas id="verse"></canvas><canvas id="fx"></canvas><div id="lens"></div><button id="dim">Jump dimension</button><div id="mosaic"></div><div class="gbar"></div><div class="scan"></div><div id="grade"></div><div id="grain"></div>
+<div id="intro" aria-hidden="true"><i></i><div class="collab"><i class="lg cg"></i><span class="x">×</span><i class="lg tf"></i></div></div><canvas id="verse"></canvas><canvas id="fx"></canvas><div id="lens"></div><button id="dim">Jump dimension</button><div id="mosaic"></div><div class="gbar"></div><div class="scan"></div><div id="grade"></div><div id="grain"></div>
 <main>
 <svg class="web l" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="1.4"><path d="M0 0L200 0M0 0L170 70M0 0L110 140M0 0L40 190M0 0L0 200"/><path d="M40 0Q30 30 0 40M80 0Q60 60 0 80M120 0Q90 90 0 120M160 0Q120 120 0 160"/></svg>
 <svg class="web r" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="1.4"><path d="M0 0L200 0M0 0L170 70M0 0L110 140M0 0L40 190M0 0L0 200"/><path d="M40 0Q30 30 0 40M80 0Q60 60 0 80M120 0Q90 90 0 120M160 0Q120 120 0 160"/></svg>
