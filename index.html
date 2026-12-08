@@ -13,9 +13,9 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Orbitron,Verdana,sans-serif;overflow-x:hidden}
-#mosaic{position:fixed;inset:0;z-index:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));grid-auto-rows:70px;opacity:.2;pointer-events:none}
+#mosaic{position:fixed;inset:0;z-index:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));grid-auto-rows:56px;overflow:hidden;opacity:.7;pointer-events:none}
 #mosaic i{animation:flick 3s steps(2) infinite}
-@keyframes flick{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes flick{0%,100%{opacity:.04}45%,55%{opacity:1;box-shadow:inset 0 0 18px rgba(255,255,255,.35)}}
 .scan{position:fixed;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.5) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:24px 18px 60px}
 .web{position:absolute;top:0;width:200px;height:200px;opacity:.9}
@@ -70,7 +70,9 @@ p.t{line-height:1.7;color:#ddd;font-size:15px;max-width:720px;font-family:Verdan
 .logos span{padding:10px 16px;border:2px solid var(--yl);color:var(--yl);font-family:Bungee,sans-serif;letter-spacing:.15em}
 .logos span.f{border-color:#fff;color:#fff}
 footer{margin-top:22px;font-size:12px;color:#888;font-family:Verdana,sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(0,0,0,.9) 100%)}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 45%,rgba(0,0,0,.65) 100%)}
+.gbar{position:fixed;left:0;right:0;top:-120px;height:90px;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,240,255,.16),rgba(255,43,214,.16),transparent);animation:gb 7s linear infinite}
+@keyframes gb{to{top:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .logo{position:relative;width:min(780px,94vw);aspect-ratio:1218/435;margin:6px auto 0;animation:lgf 6s ease-in-out infinite}
@@ -110,7 +112,7 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;bac
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></svg>
-<div id="mosaic"></div><div class="scan"></div>
+<div id="mosaic"></div><div class="gbar"></div><div class="scan"></div>
 <main>
 <svg class="web l" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="1.4"><path d="M0 0L200 0M0 0L170 70M0 0L110 140M0 0L40 190M0 0L0 200"/><path d="M40 0Q30 30 0 40M80 0Q60 60 0 80M120 0Q90 90 0 120M160 0Q120 120 0 160"/></svg>
 <svg class="web r" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="1.4"><path d="M0 0L200 0M0 0L170 70M0 0L110 140M0 0L40 190M0 0L0 200"/><path d="M40 0Q30 30 0 40M80 0Q60 60 0 80M120 0Q90 90 0 120M160 0Q120 120 0 160"/></svg>
@@ -152,8 +154,8 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;bac
 
 <script>
 var REG_URL=""; // paste your registration form link here
-var m=document.getElementById("mosaic"),cols=["#ff2bd6","#00f0ff","#9dff3a","#ffc800","#7a3cff","#000","#000","#000","#000","#000","#000"];
-for(var i=0;i<140;i++){var e=document.createElement("i");e.style.background=cols[Math.floor(Math.random()*cols.length)];e.style.animationDelay=(Math.random()*3)+"s";e.style.animationDuration=(1.5+Math.random()*3)+"s";m.appendChild(e);}
+var m=document.getElementById("mosaic"),cols=["#ff2bd6","#00f0ff","#9dff3a","#ffc800","#7a3cff","#000","#000","#000"];
+for(var i=0;i<420;i++){var e=document.createElement("i");e.style.background=cols[Math.floor(Math.random()*cols.length)];e.style.animationDelay=(Math.random()*3)+"s";e.style.animationDuration=(1.5+Math.random()*3)+"s";m.appendChild(e);}
 var g=document.getElementById("grid");
 for(var j=0;j<100;j++){var s=document.createElement("i");s.style.animationDelay=(Math.random()*2.4)+"s";g.appendChild(s);}
 document.getElementById("mq").innerHTML=Array(12).fill("SPIDER-VERSE ✦ 10.12.26 ✦ PURNA HALL ✦ 100 SEATS ✦ FREE ENTRY ✦").join(" ");
