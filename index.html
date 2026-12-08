@@ -129,7 +129,7 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;bac
 <div class="halftone"></div>
 
 <section class="info">
-<div class="card"><h3>DATE</h3><p>10 / 12 / 26<br><small style="font-size:13px">Thursday</small></p></div>
+<div class="card"><h3>DATE</h3><p>17 / 12 / 26<br><small style="font-size:13px">Thursday</small></p></div>
 <div class="card"><h3>TIME</h3><p>12 – 3 PM</p></div>
 <div class="card"><h3>VENUE</h3><p>PURNA HALL<br><small style="font-size:13px">GITAM Hyderabad</small></p></div>
 </section>
@@ -158,8 +158,8 @@ var m=document.getElementById("mosaic"),cols=["#ff2bd6","#00f0ff","#9dff3a","#ff
 for(var i=0;i<420;i++){var e=document.createElement("i");e.style.background=cols[Math.floor(Math.random()*cols.length)];e.style.animationDelay=(Math.random()*3)+"s";e.style.animationDuration=(1.5+Math.random()*3)+"s";m.appendChild(e);}
 var g=document.getElementById("grid");
 for(var j=0;j<100;j++){var s=document.createElement("i");s.style.animationDelay=(Math.random()*2.4)+"s";g.appendChild(s);}
-document.getElementById("mq").innerHTML=Array(12).fill("SPIDER-VERSE ✦ 10.12.26 ✦ PURNA HALL ✦ 100 SEATS ✦ FREE ENTRY ✦").join(" ");
-var T=new Date("2026-12-10T12:00:00+05:30").getTime(),cd=document.getElementById("cd");
+document.getElementById("mq").innerHTML=Array(12).fill("SPIDER-VERSE ✦ 17.12.26 ✦ PURNA HALL ✦ 100 SEATS ✦ FREE ENTRY ✦").join(" ");
+var T=new Date("2026-12-17T12:00:00+05:30").getTime(),cd=document.getElementById("cd");
 function tick(){var d=T-Date.now();if(d<0){cd.innerHTML="<div><strong>LIVE</strong><small>NOW</small></div>";return;}
 var v=[[Math.floor(d/864e5),"DAYS"],[Math.floor(d/36e5)%24,"HRS"],[Math.floor(d/6e4)%60,"MIN"],[Math.floor(d/1e3)%60,"SEC"]];
 cd.innerHTML=v.map(function(x){return "<div><strong>"+String(x[0]).padStart(2,"0")+"</strong><small>"+x[1]+"</small></div>"}).join("");}
